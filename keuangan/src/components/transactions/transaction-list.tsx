@@ -63,12 +63,14 @@ export async function TransactionList({ type, searchParams }: TransactionListPro
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <ExportButtons query={activeQuery} />
-          <AddTransactionButton
-            type={type}
-            accounts={accounts}
-            categories={categories}
-            defaultOpen={searchParams.new === "1"}
-          />
+          <div className="md:hidden">
+            <AddTransactionButton
+              type={type}
+              accounts={accounts}
+              categories={categories}
+              defaultOpen={searchParams.new === "1"}
+            />
+          </div>
         </div>
       </div>
 

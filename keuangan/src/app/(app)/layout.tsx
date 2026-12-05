@@ -34,13 +34,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-3">
             <Link
               href="/transaksi/pengeluaran?new=1"
-              className="inline-flex items-center gap-2 rounded-full bg-expense px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D64550]/40 bg-white px-4 py-2 text-sm font-medium text-[#D64550] shadow-sm hover:bg-red-50"
             >
               <MinusCircle className="size-4" /> Tambah Pengeluaran
             </Link>
             <Link
               href="/transaksi/pemasukan?new=1"
-              className="inline-flex items-center gap-2 rounded-full bg-income px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full border border-[#2E9E73]/40 bg-white px-4 py-2 text-sm font-medium text-[#2E9E73] shadow-sm hover:bg-emerald-50"
             >
               <PlusCircle className="size-4" /> Tambah Pemasukan
             </Link>
