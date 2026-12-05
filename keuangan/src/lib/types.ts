@@ -8,6 +8,7 @@ export type TransactionType = "income" | "expense" | "transfer";
 export interface Profile {
   id: string;
   full_name: string | null;
+  avatar_url?: string | null;
   emergency_target_months: number;
   savings_target_multiplier: number;
   created_at: string;
