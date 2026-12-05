@@ -175,8 +175,11 @@ export function ProfileForm({ fullName: initialName, avatarUrl: initialAvatar }:
       </form>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Pengaturan</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Menu</p>
         <div className="rounded-2xl bg-white shadow-sm divide-y divide-slate-100">
+          <a href="/transaksi/pindah-dana" className="block px-4 py-3 text-sm text-slate-700 hover:bg-pink-50">
+            Pindah Dana
+          </a>
           <a href="/pengaturan/sumber-dana" className="block px-4 py-3 text-sm text-slate-700 hover:bg-pink-50">
             Sumber Dana
           </a>

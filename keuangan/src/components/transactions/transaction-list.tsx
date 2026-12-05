@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import {
   getAccounts,
@@ -12,6 +13,7 @@ import { TransactionFiltersBar } from "@/components/transactions/transaction-fil
 import { TransactionTable } from "@/components/transactions/transaction-table";
 import { Pagination } from "@/components/transactions/pagination";
 import { ExportButtons } from "@/components/export/export-buttons";
+import { cn } from "@/lib/utils";
 
 interface TransactionListProps {
   type: "expense" | "income";
@@ -42,8 +44,31 @@ export async function TransactionList({ type, searchParams }: TransactionListPro
   // Query string filter aktif untuk tautan ekspor
   const activeQuery = buildFilterQuery(activeFilters);
 
+  const tabBase = "flex-1 rounded-full px-3 py-2 text-center text-xs font-medium";
   return (
     <div className="space-y-4">
+      {/* Tabs: visible on mobile primarily, also fine on desktop */}
+      <div className="flex gap-2 rounded-2xl bg-white p-1 shadow-sm">
+        <Link
+          href="/transaksi/pengeluaran"
+          className={cn(tabBase, type === "expense" ? "bg-pink-500 text-white" : "text-slate-600 hover:bg-pink-50")}
+        >
+          Pengeluaran
+        </Link>
+        <Link
+          href="/transaksi/pemasukan"
+          className={cn(tabBase, type === "income" ? "bg-pink-500 text-white" : "text-slate-600 hover:bg-pink-50")}
+        >
+          Pemasukan
+        </Link>
+        <Link
+          href="/transaksi/pindah-dana"
+          className={cn(tabBase, "text-slate-600 hover:bg-pink-50")}
+        >
+          Pindah Dana
+        </Link>
+      </div>
+
       <TransactionFiltersBar
         basePath={type === "expense" ? "/transaksi/pengeluaran" : "/transaksi/pemasukan"}
         filters={filters}

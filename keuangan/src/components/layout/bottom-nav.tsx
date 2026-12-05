@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowLeftRight,
   BarChart3,
   Home,
   Plus,
@@ -42,6 +43,14 @@ export function BottomNav() {
             >
               <PlusCircle className="size-5 text-income" />
               Tambah Pemasukan
+            </Link>
+            <Link
+              href="/transaksi/pindah-dana"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 hover:bg-pink-50"
+            >
+              <ArrowLeftRight className="size-5 text-pink-500" />
+              Pindah Dana
             </Link>
           </div>
         </div>
