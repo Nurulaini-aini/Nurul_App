@@ -35,3 +35,37 @@ export async function saveTargets(values: unknown): Promise<ActionState> {
     return { error: e instanceof Error ? e.message : "Terjadi kesalahan di server." };
   }
 }
+
+/** Simpan nama lengkap dan/atau avatar_url profil */
+export async function saveProfileProfile(values: {
+  full_name?: string;
+  avatar_url?: string | null;
+}): Promise<ActionState> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { error: "Sesi Anda telah berakhir. Silakan masuk kembali." };
+
+    const payload: Record<string, unknown> = {
+      updated_at: new Date().toISOString(),
+    };
+    if (typeof values.full_name === "string") {
+      const name = values.full_name.trim();
+      if (!name) return { error: "Nama lengkap wajib diisi." };
+      payload.full_name = name;
+    }
+    if ("avatar_url" in values) {
+      payload.avatar_url = values.avatar_url;
+    }
+
+    const { error } = await supabase.from("profiles").update(payload).eq("id", user.id);
+    if (error) return { error: error.message ?? "Gagal menyimpan profil." };
+
+    revalidateApp();
+    return { success: true, message: "Profil berhasil disimpan." };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Terjadi kesalahan di server." };
+  }
+}

@@ -1,6 +1,6 @@
-# Aplikasi Keuangan Personal (Next.js + Supabase)
+# AiniFinance (Next.js + Supabase)
 
-Aplikasi web untuk mencatat pemasukan dan pengeluaran pribadi dalam Rupiah, dengan ringkasan
+Aplikasi web untuk mencatat pemasukan dan pengeluaran pribadi dalam Rupiah (AiniFinance), dengan ringkasan
 saldo, grafik arus kas, dan skor kesehatan keuangan (dana darurat → tabungan → investasi).
 
 Sesuai PRD: Next.js 15 (App Router, TypeScript) · Tailwind CSS · React Hook Form + Zod ·

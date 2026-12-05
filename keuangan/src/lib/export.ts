@@ -52,7 +52,7 @@ export function csvFilename(type: "income" | "expense", from: string | null, to:
   const label = type === "income" ? "pemasukan" : "pengeluaran";
   const f = from ?? "semua";
   const t = to ?? "semua";
-  return `${label}_${f}_${t}.csv`;
+  return `AiniFinance-${label}-${f}-${t}.csv`;
 }
 
 interface PdfInput {
@@ -79,7 +79,7 @@ export function buildPdf(input: PdfInput): Uint8Array {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
-  doc.text(title, 40, 40);
+  doc.text(`AiniFinance — ${title}`, 40, 40);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -147,5 +147,5 @@ export function buildPdf(input: PdfInput): Uint8Array {
 
 export function pdfFilename(type: "income" | "expense", from: string | null, to: string | null): string {
   const label = type === "income" ? "pemasukan" : "pengeluaran";
-  return `${label}_${from ?? "semua"}_${to ?? "semua"}.pdf`;
+  return `AiniFinance-${label}-${from ?? "semua"}-${to ?? "semua"}.pdf`;
 }
