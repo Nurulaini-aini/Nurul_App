@@ -14,7 +14,12 @@ export const metadata: Metadata = { title: "Pindah Dana" };
  * Halaman pindah dana antar sumber. Tidak dihitung sebagai pemasukan
  * atau pengeluaran sehingga grafik arus kas tetap bersih.
  */
-export default async function PindahDanaPage() {
+export default async function PindahDanaPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
   const supabase = await createClient();
   const [accounts, transfers] = await Promise.all([
     getAccounts(supabase),
@@ -49,9 +54,12 @@ export default async function PindahDanaPage() {
                 Pindahkan uang antar sumber dana. Tidak tercatat sebagai pemasukan/pengeluaran.
               </p>
             </div>
-            <div className="md:hidden">
-              <AddTransactionButton type="transfer" accounts={accounts} categories={categories} />
-            </div>
+            <AddTransactionButton
+              type="transfer"
+              accounts={accounts}
+              categories={categories}
+              defaultOpen={sp.new === "1"}
+            />
           </div>
         </div>
       </div>
