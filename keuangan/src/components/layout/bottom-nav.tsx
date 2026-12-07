@@ -45,7 +45,7 @@ export function BottomNav() {
               Tambah Pemasukan
             </Link>
             <Link
-              href="/transaksi/pindah-dana"
+              href="/transaksi/pindah-dana?new=1"
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 hover:bg-pink-50"
             >

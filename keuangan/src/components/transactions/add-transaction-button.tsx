@@ -28,23 +28,19 @@ export function AddTransactionButton({
   defaultOpen = false,
 }: AddTransactionButtonProps) {
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
-  const openedOnce = React.useRef(false);
+  const [open, setOpen] = React.useState(defaultOpen);
 
   React.useEffect(() => {
-    if (defaultOpen && !openedOnce.current) {
-      openedOnce.current = true;
-      setOpen(true);
-    }
+    if (defaultOpen) setOpen(true);
   }, [defaultOpen]);
 
   const close = () => {
     setOpen(false);
-    // Buang ?new=1 dari URL agar dialog tak terbuka lagi saat kembali
+    // Buang ?new=1 dari URL
     if (typeof window !== "undefined" && window.location.search.includes("new=1")) {
       const url = new URL(window.location.href);
       url.searchParams.delete("new");
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      router.replace(url.pathname + url.search + url.hash, { scroll: false });
     }
   };
 
